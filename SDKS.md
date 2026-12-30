@@ -68,8 +68,16 @@ west update --narrow -o=--depth=1
 
 Smart App Control of Windows 11 is on in omni. It refuses to run `arm-zephyr-eabi-g++.exe` and `ld.bfd.exe` of the toolchain, while the C compiler runs. CMake then only reports that the toolchain cannot build a dummy C file. The reason is in the event log `Microsoft-Windows-CodeIntegrity/Operational`, event 3077. ESP-IDF is not affected.
 
-The owner decides between building in Ubuntu under WSL2 and turning the protection off. Until then no Nordic firmware can be built on omni.
+The Nordic SDK stays on Windows. Its owner intends to turn Smart App Control off, in Windows Security under App & browser control. Until then no Nordic firmware can be built on omni. An agent leaves that setting alone.
 
 ### Links in the Matter SDK
 
-The Matter SDK contains symbolic links, which Git on Windows checks out as text files. An example then fails with `is not a valid zephyr module`. For the lighting example, `examples\lighting-app\nrfconnect\third_party\connectedhomeip` was replaced by a directory junction to the Matter SDK folder, which needs no special rights. Linux does not have this problem.
+The Matter SDK contains symbolic links, which Git on Windows checks out as text files. An example then fails with `is not a valid zephyr module`. Before building the lighting example, replace that text file by a directory junction, which needs no special rights:
+
+```
+cd C:\Projects\sdk\nordic\ncs-matter-v1.0.1\modules\lib\matter
+del examples\lighting-app\nrfconnect\third_party\connectedhomeip
+mklink /J examples\lighting-app\nrfconnect\third_party\connectedhomeip .
+```
+
+Remove it after the build with `rmdir` and the same path, which deletes only the link. It points to its own parent, so a program that follows it while reading the SDK folder never ends. Linux does not have this problem.
