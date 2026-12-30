@@ -10,11 +10,13 @@ Each device behaves like one bought in a shop. Any Matter controller can pair it
 | [nrf](nrf/README.md) | Nordic: nRF Connect SDK with the Matter add-on. First hardware is the nRF52840 USB dongle |
 | [esp](esp/README.md) | Espressif: ESP-IDF with ESP-Matter. No boards yet |
 
+Where the SDKs are installed and how to repeat it is in [SDKS.md](SDKS.md).
+
 The two platforms share the device descriptions and no source code. Their SDKs have different build systems and different ways to define a Matter device.
 
 ## State on 2026-12-30
 
-Structure only. No firmware has been built or flashed from here yet. The next step is the [first image on a dongle](nrf/README.md#first-image).
+Structure and SDKs. ESP-IDF builds. Nordic does not build on omni yet, because [Windows blocks its compiler](SDKS.md#windows-blocks-the-nordic-compiler). No firmware has been flashed. The next step is the [first image on a dongle](nrf/README.md#first-image).
 
 ## Elsewhere
 

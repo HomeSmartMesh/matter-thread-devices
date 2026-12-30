@@ -1,6 +1,6 @@
 # Nordic nRF
 
-Versions looked up on 2026-12-30. Nothing here has been built yet.
+Versions looked up on 2026-12-30. Nothing here has been built yet. The lighting example was tried on omni, where [Windows blocks the compiler](../SDKS.md#windows-blocks-the-nordic-compiler).
 
 | Part | Version | Note |
 | --- | --- | --- |
@@ -9,16 +9,14 @@ Versions looked up on 2026-12-30. Nothing here has been built yet.
 
 ## Workspace
 
-`west.yml` makes this repository a west workspace. The SDK is several gigabytes and lands in the parent folder of the repository, so clone the repository into a folder of its own for building, such as `matter-ws/matter-thread-devices`:
+Use the shared installation described in [SDKS.md](../SDKS.md#nrf-connect-sdk), not a copy per project.
+
+[west.yml](west.yml) pins the same versions, for a computer or build server without it. It makes the repository a west workspace, with the SDK in the parent folder of the repository:
 
 ```
 west init -l --mf nrf/west.yml matter-thread-devices
 west update
 ```
-
-On Windows, allow long paths first with `git config --global core.longpaths true`. Without it, the checkout of the Matter add-on fails with `Filename too long`, seen on 2026-12-30.
-
-Tested on 2026-12-30 with west 1.5.0: the workspace starts and the add-on is fetched and leads to SDK v3.4.0. The full download has not been run.
 
 ## First image
 
