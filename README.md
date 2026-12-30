@@ -20,3 +20,7 @@ Structure only. No firmware has been built or flashed from here yet. The next st
 
 - The server side, from Matter to MQTT, is in [home-automation](https://github.com/HomeSmartMesh/home-automation).
 - The overall plan is in [electro-context](https://github.com/VectorMind/electro-context).
+
+## License
+
+[MIT](LICENSE). Files taken from the Nordic, Matter or Espressif SDKs keep their own license and its header.

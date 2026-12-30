@@ -7,3 +7,4 @@
 - Pin SDK versions. Record what was built, on which board and with which SDK version, and say when something is untested.
 - SDK checkouts, build output, keys, Thread credentials and the pairing codes of real devices stay out of git.
 - Documentation is Markdown, with relative paths.
+- The repository is public. Files copied from an SDK keep their license header.
