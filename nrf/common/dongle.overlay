@@ -1,0 +1,52 @@
+/* SPDX-License-Identifier: MIT
+ *
+ * Flash of the nRF52840 dongle, whose USB bootloader stays:
+ *   0x00000  Nordic MBR, not ours
+ *   0x01000  application
+ *   0xd7000  factory data of the unit: pairing code, serial number, certificates
+ *   0xd8000  settings: pairing, Thread network, state
+ *   0xe0000  USB bootloader, not ours
+ * tools/unit.py checks that an image stays below the settings.
+ */
+
+/delete-node/ &boot_partition;
+/delete-node/ &slot0_partition;
+/delete-node/ &slot1_partition;
+/delete-node/ &storage_partition;
+
+&flash0 {
+	partitions {
+		slot0_partition: partition@1000 {
+			compatible = "zephyr,mapped-partition";
+			label = "image-0";
+			reg = <0x00001000 0x000d6000>;
+		};
+
+		factory_data_partition: partition@d7000 {
+			compatible = "zephyr,mapped-partition";
+			label = "factory-data";
+			reg = <0x000d7000 0x00001000>;
+		};
+
+		storage_partition: partition@d8000 {
+			compatible = "zephyr,mapped-partition";
+			label = "storage";
+			reg = <0x000d8000 0x00008000>;
+		};
+	};
+};
+
+/* Log over USB, as a serial port */
+/ {
+	chosen {
+		zephyr,code-partition = &slot0_partition;
+		zephyr,console = &cdc_acm_uart0;
+	};
+};
+
+&zephyr_udc0 {
+	cdc_acm_uart0: cdc_acm_uart0 {
+		compatible = "zephyr,cdc-acm-uart";
+		label = "CDC_ACM_0";
+	};
+};
