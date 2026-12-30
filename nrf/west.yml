@@ -1,0 +1,15 @@
+# West manifest of the Nordic workspace. See README.md in this folder.
+manifest:
+  remotes:
+    - name: ncs
+      url-base: https://github.com/nrfconnect
+
+  projects:
+    # Imports the matching nRF Connect SDK and Matter SDK.
+    - name: ncs-matter
+      remote: ncs
+      revision: v1.0.1
+      import: true
+
+  self:
+    path: matter-thread-devices

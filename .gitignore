@@ -1,0 +1,17 @@
+build/
+.west/
+.cache/
+.venv/
+.vscode/
+
+# ESP-IDF
+managed_components/
+sdkconfig
+sdkconfig.old
+
+# Per-unit data, keys and Thread credentials
+*.pem
+*.key
+*.der
+factory_data*
+secrets/
