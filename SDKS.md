@@ -1,83 +1,87 @@
 # SDKs
 
-What is installed for this repository, where, and how to repeat it. State of 2026-12-30.
+What is installed for this repository, where, and how to repeat it.
 
 ## Where SDKs go
 
-On every Windows computer SDKs are in `C:\Projects\sdk\<vendor>`, never in a repository and never in the vendor's default folder. Look there before installing one. The same rule for all projects is in [electro-context](https://github.com/VectorMind/electro-context).
+Rule of the owner, 2026-12-30: **SDKs are in Linux, Windows only flashes.** On a Windows computer Linux is Ubuntu under WSL2. A Linux computer uses the same folders and scripts.
 
-| SDK | Version | Folder | State on omni |
-| --- | --- | --- | --- |
-| ESP-IDF | v5.5.7, all chips | `C:\Projects\sdk\espressif` | Works. `hello_world` built for ESP32-C6 on 2026-12-30, not flashed |
-| nRF Connect SDK with Matter add-on | v3.4.0 with add-on v1.0.1 | `C:\Projects\sdk\nordic` | **Does not build on omni**, see [below](#windows-blocks-the-nordic-compiler) |
-| ESP-Matter | | | Not installed. Espressif supports it on Windows only through WSL2 |
-
-Two settings of Windows and Git:
-
-- Git needs `git config --global core.longpaths true`. No other Git version is needed. Without it the Matter add-on fails with `Filename too long`.
-- Windows needs `LongPathsEnabled`, which is on in omni.
-
-## ESP-IDF
-
-| Folder in `C:\Projects\sdk\espressif` | Content |
+| What | Where |
 | --- | --- |
-| `v5.5.7\esp-idf` | ESP-IDF itself |
-| `tools` | Compilers, Python environment and the list of versions, `eim_idf.json`. `IDF_TOOLS_PATH` points here |
-| `eim` | Espressif's installer and `eim_config.toml`, which repeats this installation |
-| `Microsoft.v5.5.7_profile.bat`, `Microsoft.v5.5.7.PowerShell_profile.ps1` | Activate ESP-IDF in a terminal |
+| SDKs and compilers | `~/sdk/<vendor>` in Linux, never in a repository |
+| Builds | `~/build`, on the Linux file system. Builds below `/mnt/c` are slow |
+| Flashing tools | `C:\Projects\sdk\<vendor>` on Windows, no compilers there |
 
-To build, open PowerShell or the command prompt. **Git Bash does not work**, ESP-IDF refuses it.
+Why Linux: ESP-Matter is supported on Windows only through WSL2, and the Matter SDK contains symbolic links that Git on Windows does not create. Windows Smart App Control also blocks Nordic's compiler, and it can stay on this way.
+
+Which version is on which computer and how much space it takes is in `SDKS.md` in the Google Drive projects folder. The inventory of [electro-context](https://github.com/VectorMind/electro-context) writes it, from the `sdk.json` in each vendor folder.
+
+## Install
+
+The scripts need `git`, `curl` and, for Espressif, `uv`. They need no root, and running them again continues where they stopped.
 
 ```
-. C:\Projects\sdk\espressif\Microsoft.v5.5.7.PowerShell_profile.ps1
+bash sdk/install-nordic.sh
+bash sdk/install-espressif.sh
+```
+
+| SDK | Version | Folder | Tested on omni, 2026-12-30 |
+| --- | --- | --- | --- |
+| nRF Connect SDK with the Matter add-on | v3.4.0 with v1.0.1 | `~/sdk/nordic` | The Matter SDK's lighting example builds for the nRF52840 dongle |
+| ESP-IDF, all chips | v5.5.7 | `~/sdk/espressif` | `hello_world` and Espressif's Matter light over Thread build for the ESP32-C6 |
+| ESP-Matter | 1.6 | None. Each project fetches it as a component | Built as part of the Matter light. Component and build take about 1.5 GB per project |
+
+To change a version, edit it at the top of the script, run it, and delete the old folder when nothing needs it.
+
+## Build with Nordic
+
+```
+bash nrf/build-light-example.sh
+```
+
+This builds the lighting example of the Matter SDK for the dongle, into `~/build/light`. The script shows how to start a build with the shared SDK. It also leaves the Matter add-on out of the build, because the example brings its own Matter module and the two clash. The build takes about 600 MB.
+
+The image for flashing is `~/build/light/nrfconnect/zephyr/zephyr.hex`. It starts at `0x1000` and ends below the settings at `0xdc000` and the dongle's bootloader at `0xe0000`.
+
+## Build with ESP-IDF
+
+```
+. ~/sdk/espressif/activate.sh
 idf.py set-target esp32c6 build
 ```
 
-To install it on another computer, take the command line version of the [ESP-IDF Installation Manager](https://github.com/espressif/idf-im-ui/releases), save it as `C:\Projects\sdk\espressif\eim\eim.exe`, and run:
+For Matter add `espressif/esp_matter` to the project's `main/idf_component.yml`. Espressif's [managed_component_light](https://github.com/espressif/esp-matter/tree/release/v1.6.1/examples/managed_component_light) is the example that does this. For Thread on the ESP32-C6 it needs `-DSDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.defaults.c6_thread"`.
+
+PlatformIO projects keep their own tools in the user folder of Windows and are not affected.
+
+## Flash from Windows
+
+The tools below run on omni, and the first step for the dongle was tried with the image above. **No device has been flashed yet**, so the rest is the plan from the vendors' documentation. Windows reads the files of Ubuntu at `\\wsl.localhost\Ubuntu\home\<user>\build`.
+
+### nRF52840 dongle
+
+Tool: `C:\Projects\sdk\nordic\nrfutil\nrfutil.exe`, with its data in `nrfutil\home`.
+
+1. Package the image. `--hw-version 52` and `--sd-req 0x00` belong to the dongle.
+
+   ```
+   set NRFUTIL_HOME=C:\Projects\sdk\nordic\nrfutil\home
+   nrfutil nrf5sdk-tools pkg generate --hw-version 52 --sd-req 0x00 --application zephyr.hex --application-version 1 light.zip
+   ```
+
+2. Press the reset button, on the side away from the USB plug. The red LED fades in and out.
+3. Flash it, with the port that Windows shows in the device manager:
+
+   ```
+   nrfutil nrf5sdk-tools dfu usb-serial -pkg light.zip -p COM5
+   ```
+
+[Source: Zephyr's page of the dongle](https://docs.zephyrproject.org/latest/boards/nordic/nrf52840dongle/doc/index.html).
+
+### ESP32
+
+Tool: `C:\Projects\sdk\espressif\esptool\esptool.exe` v5.7.0. In the `build` folder of the project, which holds the list of images in `flash_args`:
 
 ```
-eim.exe install -p C:\Projects\sdk\espressif -i v5.5.7 -t all -n true --tool-install-folder-name C:\Projects\sdk\espressif\tools --tool-download-folder-name C:\Projects\sdk\espressif\dist --esp-idf-json-path C:\Projects\sdk\espressif\tools --activation-script-path-override C:\Projects\sdk\espressif --create-bat-activation-script true --cleanup true
+esptool --chip esp32c6 -p COM5 -b 460800 write-flash "@flash_args"
 ```
-
-- Without `--esp-idf-json-path` the installer writes to `C:\Espressif\tools`. Pass it to its other commands too, such as `eim list`.
-- The VS Code extension finds it through `idf.eimIdfJsonPath`, the full path of `eim_idf.json`.
-- PlatformIO projects have their own tools in the user folder and do not use this installation.
-
-## nRF Connect SDK
-
-| Folder in `C:\Projects\sdk\nordic` | Content |
-| --- | --- |
-| `ncs-matter-v1.0.1` | West workspace: SDK, Zephyr and the Matter SDK in `modules/lib/matter` |
-| `toolchains` | Compiler and tools of SDK v3.4.0 |
-| `nrfutil` | Nordic's command line tool. Its own data is in `nrfutil\home`, set by `NRFUTIL_HOME` |
-
-It was installed with:
-
-```
-set NRFUTIL_HOME=C:\Projects\sdk\nordic\nrfutil\home
-nrfutil install sdk-manager device nrf5sdk-tools
-nrfutil sdk-manager config install-dir set C:\Projects\sdk\nordic
-nrfutil sdk-manager toolchain install --ncs-version v3.4.0
-git clone -b v1.0.1 https://github.com/nrfconnect/ncs-matter.git ncs-matter-v1.0.1/ncs-matter
-cd ncs-matter-v1.0.1
-west init -l ncs-matter
-west update --narrow -o=--depth=1
-```
-
-### Windows blocks the Nordic compiler
-
-Smart App Control of Windows 11 is on in omni. It refuses to run `arm-zephyr-eabi-g++.exe` and `ld.bfd.exe` of the toolchain, while the C compiler runs. CMake then only reports that the toolchain cannot build a dummy C file. The reason is in the event log `Microsoft-Windows-CodeIntegrity/Operational`, event 3077. ESP-IDF is not affected.
-
-The Nordic SDK stays on Windows. Its owner intends to turn Smart App Control off, in Windows Security under App & browser control. Until then no Nordic firmware can be built on omni. An agent leaves that setting alone.
-
-### Links in the Matter SDK
-
-The Matter SDK contains symbolic links, which Git on Windows checks out as text files. An example then fails with `is not a valid zephyr module`. Before building the lighting example, replace that text file by a directory junction, which needs no special rights:
-
-```
-cd C:\Projects\sdk\nordic\ncs-matter-v1.0.1\modules\lib\matter
-del examples\lighting-app\nrfconnect\third_party\connectedhomeip
-mklink /J examples\lighting-app\nrfconnect\third_party\connectedhomeip .
-```
-
-Remove it after the build with `rmdir` and the same path, which deletes only the link. It points to its own parent, so a program that follows it while reading the SDK folder never ends. Linux does not have this problem.

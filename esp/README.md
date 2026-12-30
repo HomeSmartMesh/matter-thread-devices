@@ -1,6 +1,6 @@
 # Espressif ESP
 
-No boards yet. ESP-IDF is installed and tested, see [SDKS.md](../SDKS.md#esp-idf). Versions looked up on 2026-12-30.
+No boards yet. ESP-IDF is installed and tested, see [SDKS.md](../SDKS.md#build-with-esp-idf). Versions looked up on 2026-12-30.
 
 ## Which chip
 
@@ -15,7 +15,7 @@ Matter over Thread needs an 802.15.4 radio:
 | Part | Version | Note |
 | --- | --- | --- |
 | [ESP-Matter](https://github.com/espressif/esp-matter) | 1.6.1 | Latest release in the [component registry](https://components.espressif.com/components/espressif/esp_matter), 1.7 is in work |
-| ESP-IDF | v5.5.7 | Version 1.6.0 of ESP-Matter recommended v5.5.5, its 1.7 branch v6.0.2. The pairing with v5.5.7 is untested |
+| ESP-IDF | v5.5.7 | Version 1.6.0 of ESP-Matter recommended v5.5.5, its 1.7 branch v6.0.2. Version 1.6.1 builds with v5.5.7 for the ESP32-C6 |
 
 Applications take ESP-Matter as a managed component, declared in their `idf_component.yml`. That avoids a checkout of the whole ESP-Matter repository.
 

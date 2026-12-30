@@ -1,6 +1,6 @@
 # Nordic nRF
 
-Versions looked up on 2026-12-30. Nothing here has been built yet. The lighting example was tried on omni, where [Windows blocks the compiler](../SDKS.md#windows-blocks-the-nordic-compiler).
+Versions looked up on 2026-12-30. The lighting example builds, and has not been flashed.
 
 | Part | Version | Note |
 | --- | --- | --- |
@@ -9,7 +9,7 @@ Versions looked up on 2026-12-30. Nothing here has been built yet. The lighting 
 
 ## Workspace
 
-Use the shared installation described in [SDKS.md](../SDKS.md#nrf-connect-sdk), not a copy per project.
+Use the shared installation described in [SDKS.md](../SDKS.md#install), not a copy per project.
 
 [west.yml](west.yml) pins the same versions, for a computer or build server without it. It makes the repository a west workspace, with the SDK in the parent folder of the repository:
 
@@ -20,13 +20,9 @@ west update
 
 ## First image
 
-The lighting example of the Matter SDK, unchanged, on an nRF52840 dongle. It proves radio, pairing and server before any code of our own. In `modules/lib/matter/examples/lighting-app/nrfconnect` of the workspace:
+The lighting example of the Matter SDK, unchanged, on an nRF52840 dongle. It proves radio, pairing and server before any code of our own. [build-light-example.sh](build-light-example.sh) builds it.
 
-```
-west build -b nrf52840dongle/nrf52840 --sysbuild
-```
-
-The dongle has no debugger, so it is flashed over USB through its bootloader. See the [Zephyr page of the dongle](https://docs.zephyrproject.org/latest/boards/nordic/nrf52840dongle/doc/index.html).
+The dongle has no debugger, so it is [flashed over USB from Windows](../SDKS.md#nrf52840-dongle), through its bootloader.
 
 ## Limits of the dongle
 
