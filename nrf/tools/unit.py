@@ -24,8 +24,8 @@ LIST_HEAD = """# Matter devices and their pairing codes
 
 Private. Do not copy the codes into a repository. The tool of matter-thread-devices adds a row for each dongle. Add bought devices by hand.
 
-| Device | Where it is | Product | Manual code | QR text | Since |
-| --- | --- | --- | --- | --- | --- |
+| Device | Where it is | Product | Manual code | QR text | Since | Chip |
+| --- | --- | --- | --- | --- | --- | --- |
 """
 
 
@@ -115,7 +115,7 @@ def new_unit(folder, device, config, matter):
     if not devices.exists():
         devices.write_text(LIST_HEAD)
     with devices.open("a") as file:
-        file.write(f"| [{serial}]({serial}/label.svg) | | {name} | {unit['manual_code']} | `{unit['qr_text']}` | {unit['made']} |\n")
+        file.write(f"| [{serial}]({serial}/label.svg) | | {name} | {unit['manual_code']} | `{unit['qr_text']}` | {unit['made']} | |\n")
     return unit
 
 

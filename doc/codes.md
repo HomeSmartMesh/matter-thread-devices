@@ -16,6 +16,27 @@
 
 Both belong to the same dongle, and either one is enough. The QR text starts with `MT:` and also tells the kind of device. The number has 11 digits and is for typing.
 
+## Which dongle is which
+
+Each chip carries two numbers from the factory that never change. Windows reads them over USB, without other tools:
+
+| Number | Digits | Seen when | Example |
+| --- | --- | --- | --- |
+| `DEVICEADDR` | 12 | The dongle is ready to flash, with any or no firmware | `C1A2B3C4D5E6` |
+| `DEVICEID` | 16 | Our firmware is running | `123456789ABCDEF0` |
+
+The first `.\flash` writes both next to the pairing code, in `dongle.json` and in the list. From then on the dongle is recognised:
+
+- `.\flash light` takes the right one of several lights without asking.
+- It asks before a light becomes a button, and before one code goes onto a second dongle.
+- `.\flash` alone says which dongles are plugged in.
+
+For the home server the dongle is its serial number, such as `light-3f7a`. That is the same name as in the list, and the server reads it while pairing.
+
+`DEVICEID` is written as the older [Thread SensorTags](https://github.com/HomeSmartMesh/nrf52_thread_sensortag/blob/main/PROTOCOL.md) send it, so both kinds fit in one list. USB shows its two halves the other way round.
+
+This follows from the source of Nordic's bootloader (nRF5 SDK 15.3, `nrf_dfu_serial_usb.c` and `app_usbd_serial_num.c`) and of Zephyr's USB driver. It is tested with invented numbers, **not yet with a real dongle**.
+
 ## The private folder
 
 | File | Content |
@@ -23,6 +44,7 @@ Both belong to the same dongle, and either one is enough. The QR text starts wit
 | `README.md` | List of all devices, with codes and a column for where each one is |
 | `light-3f7a/label.svg` | Label to print, 50 x 25 mm |
 | `light-3f7a/unit.json` | Name, code and date |
+| `light-3f7a/dongle.json` | Numbers of the chip that has this identity, after the first flashing |
 | `light-3f7a/factory_data.hex` | The identity, the same for every firmware version |
 | `light-3f7a/image.hex` | Firmware and identity, ready to flash |
 

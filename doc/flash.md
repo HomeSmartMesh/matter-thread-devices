@@ -19,7 +19,7 @@ Firmware is built in Linux, which is Ubuntu under WSL on a Windows computer. Win
    .\flash light
    ```
 
-   With several lights it asks which one. `.\flash light-3f7a` names it directly, and `.\flash` alone shows all that are ready. The commands are the same in PowerShell and in the command prompt.
+   A new dongle gets a light that no other dongle has. If several are free it asks which one, and `.\flash light-3f7a` names it directly. After that [the dongle is recognised](codes.md#which-dongle-is-which). The commands are the same in PowerShell and in the command prompt.
 
 3. Print `label.svg` from the dongle's folder and stick it on, so that it is never mixed up.
 
@@ -34,6 +34,10 @@ Then flash it as above. The name and the code stay. The pairing should stay too,
 
 A name belongs to one dongle. A second light needs its own `unit.sh new light`, or both would have the same code.
 
+## Which dongle is this?
+
+Plug it in and start `.\flash` alone. It lists the dongles that are plugged in with their names, and changes nothing.
+
 ## When it does not work
 
 | What you see | What it is |
@@ -41,6 +45,8 @@ A name belongs to one dongle. A second light needs its own `unit.sh new light`, 
 | `Found 0 dongles` | The dongle is not ready. Push RESET again, until the LED fades in red |
 | `Found 2 dongles` | Two are ready. Unplug one, or name the port: `.\flash light -Port COM5` |
 | The LED fades in red after plugging it in | No firmware on it, or RESET was pushed. Flash it, or unplug it and plug it in again |
+| `Every light already belongs to another dongle` | This dongle is new. Make an identity for it with `unit.sh new light` |
+| `This dongle is light-3f7a. Turn it into …?` | It was flashed as something else before. Only `yes` goes on |
 | `nrfutil is missing` | Nordic's flashing tool is not installed, see [SDKS.md](../SDKS.md) |
 | Not found while pairing | Pairing closes one hour after the dongle got power. Press the round button once, and it opens again |
 

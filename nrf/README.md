@@ -28,6 +28,7 @@ One folder per device in `apps`, named as in [devices](../devices/README.md). Wh
 | `bash nrf/unit.sh new light` | Image for one new dongle, with its [own pairing code](../doc/codes.md) |
 | `bash nrf/unit.sh update light-3f7a` | Newest firmware for a dongle that exists, same code |
 | `bash nrf/tests/run.sh` | Tests of the button logic, without a dongle |
+| In Windows: `powershell -NoProfile -ExecutionPolicy Bypass -File nrf\tests\dongles_test.ps1` | Tests of how dongles are recognised, without a dongle |
 
 | Device | Firmware on 2026-12-31 | Of 876,544 bytes | RAM |
 | --- | --- | --- | --- |

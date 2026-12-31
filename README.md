@@ -28,7 +28,7 @@ Each press is sent to your smart home. What happens then is decided there, for e
 
 3. The green LED blinks once a second. The dongle waits to be paired.
 
-With several lights it asks which one, by the name on the label.
+It remembers which dongle is which. Flashing the same one again keeps its code, and it asks before one takes the place of another.
 
 [A new dongle, updates and problems](doc/flash.md)
 
