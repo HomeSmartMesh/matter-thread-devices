@@ -6,7 +6,7 @@
 #include <cstdlib>
 #include <string>
 
-using namespace Dongle;
+using namespace OneButton;
 
 static std::string sSeen;
 

@@ -1,7 +1,8 @@
 # SPDX-License-Identifier: MIT
-"""Draws the pictures of the dongle and of the pairing codes: python doc/img/draw.py
+"""Draws the pictures of the boards and of the pairing codes: python doc/img/draw.py
 
-The parts are where they are on Nordic's nRF52840 dongle (PCA10059), with the USB plug to the right."""
+The parts are where they are on Nordic's nRF52840 dongle (PCA10059) and on the common ESP32-C6 mini board,
+both with the USB plug to the right."""
 from pathlib import Path
 
 HERE = Path(__file__).parent
@@ -80,19 +81,57 @@ page("flash", 780, 330, "Before flashing: push the RESET button towards the USB 
 ])
 
 
+def c6(lamp="#eceff1", halo=None, status="#cfd8dc", press=None):
+    """The ESP32-C6 mini board from x 220 to 548 and y 125 to 352, without soldered pins."""
+    parts = ['<rect x="220" y="125" width="328" height="227" rx="4" fill="#20262b"/>']
+    parts += [f'<circle cx="{240 + 32 * i}" cy="{y}" r="9" fill="#d8a848"/><circle cx="{240 + 32 * i}" cy="{y}" r="4" fill="#fff"/>'
+              for i in range(10) for y in (137, 340)]
+    parts.append('<rect x="229" y="177" width="20" height="88" rx="2" fill="#e8a0a0"/>')
+    parts.append('<path d="M356 188L406 238L356 288L306 238Z" fill="#6b747b"/>' + text(356, 243, "C6", 16, "#fff"))
+    for y, name, color in ((181, "BOOT", "#ffd54f" if press else "#f5f0e1"), (295, "RST", "#f5f0e1")):
+        parts.append(f'<rect x="421" y="{y - 27}" width="26" height="54" rx="2" fill="#8d99a3"/><ellipse cx="434" cy="{y}" rx="9" ry="14" fill="{color}"/>')
+        parts.append(text(434, y + (44 if y < 200 else -34), name, 11, "#fff"))
+    parts.append('<rect x="469" y="180" width="112" height="116" rx="8" fill="#b0bec5" stroke="#78909c"/>')
+    if halo:
+        parts.append(f'<circle cx="359" cy="167" r="46" fill="url(#{halo})"/>')
+    parts.append(f'<rect x="348" y="156" width="22" height="22" rx="2" fill="{lamp}" stroke="#90a4ae"/>')
+    parts.append(f'<rect x="529" y="155" width="10" height="18" rx="2" fill="{status}" stroke="#fff"/>')
+    return parts
+
+
+C6_STATUS = [*note(600, 398, "Small blue LED: the connection", "Steady when paired, a short blink each second when not", BLUE),
+             f'<path d="M640 376V164H546" stroke="{SOFT}" stroke-width="2" fill="none" marker-end="url(#tip)"/>', text(525, 245, "USB", 14, INK)]
+
+page("c6-light", 860, 440, "Light on an ESP32-C6 mini board: the colour LED is the lamp, the BOOT button switches it", [
+    text(430, 36, "The light, on an ESP32-C6 board", 22, INK, "bold"),
+    *c6("#ffffff", "shine", "#4aa8ff"), *C6_STATUS,
+    *note(270, 74, "This LED is the lamp", "White when on, dark when off", BLUE), callout(300, 104, 346, 154),
+    *note(540, 74, "Press BOOT", "Switches the lamp on and off", BLUE), callout(500, 104, 444, 160),
+    *note(170, 398, "RST only restarts", "It does not switch anything", SOFT), callout(250, 380, 424, 306),
+])
+
+page("c6-button", 860, 440, "Button on an ESP32-C6 mini board: BOOT is the push button, the colour LED is blue while it is pressed", [
+    text(430, 36, "The button, on an ESP32-C6 board", 22, INK, "bold"),
+    *c6("#4aa8ff", "cool", "#4aa8ff", True), *C6_STATUS,
+    *note(270, 74, "Blue while you press", "The board noticed it", BLUE), callout(300, 104, 346, 154),
+    *note(540, 74, "BOOT is the push button", "Once, twice, three times, or long", BLUE), callout(500, 104, 444, 160),
+    *note(170, 398, "RST only restarts", "It sends nothing", SOFT), callout(250, 380, 424, 306),
+])
+
+
 def box(x, y, width, height, head, lines, fill="#f0f4f8", stroke="#9fb3c8"):
     parts = [f'<rect x="{x}" y="{y}" width="{width}" height="{height}" rx="10" fill="{fill}" stroke="{stroke}" stroke-width="2"/>',
              text(x + width / 2, y + 28, head, 17, INK, "bold")]
     return parts + [text(x + width / 2, y + 52 + 20 * i, line, 14, SOFT) for i, line in enumerate(lines)]
 
 
-page("codes", 860, 400, "The computer makes a random code once. It goes into the dongle, onto a label and into the private list. The label or the list is used for pairing", [
+page("codes", 860, 400, "The computer makes a random code once. It goes into the device, onto a label and into the private list. The label or the list is used for pairing", [
     text(430, 36, "Where a pairing code goes", 22, INK, "bold"),
-    *box(30, 160, 220, 92, "unit.sh new light", ["Makes a random code, once", "for each dongle"], "#e3f2fd", "#1769aa"),
-    *box(330, 70, 230, 92, "In the dongle", ["Flashed with the firmware.", "Holds a check value, not the code"]),
-    *box(330, 180, 230, 72, "On a label", ["QR code to stick on the dongle"]),
+    *box(30, 160, 220, 92, "unit.sh new light", ["Makes a random code, once", "for each dongle or board"], "#e3f2fd", "#1769aa"),
+    *box(330, 70, 230, 92, "In the device", ["Flashed with the firmware.", "Holds a check value, not the code"]),
+    *box(330, 180, 230, 72, "On a label", ["QR code to stick on the device"]),
     *box(330, 270, 230, 92, "In the private list", ["Google Drive, never in Git.", "Bought devices go there too"]),
-    *box(640, 160, 190, 92, "Pairing", ["The server gets the code", "and lets the dongle in"], "#e8f5e9", "#1a8f3c"),
+    *box(640, 160, 190, 92, "Pairing", ["The server gets the code", "and lets the device in"], "#e8f5e9", "#1a8f3c"),
     callout(250, 195, 324, 120), callout(250, 207, 324, 214), callout(250, 220, 324, 310),
     callout(560, 214, 634, 207), callout(560, 310, 634, 226),
     f'<path d="M560 116L634 188" stroke="{SOFT}" stroke-width="2" stroke-dasharray="5 4" fill="none" marker-end="url(#tip)"/>',

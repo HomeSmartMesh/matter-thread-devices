@@ -10,7 +10,7 @@
 #include <cstdint>
 #include <optional>
 
-namespace Dongle
+namespace OneButton
 {
 
 enum class Gesture : uint8_t {
@@ -148,4 +148,4 @@ private:
 	Stage mStage = Stage::Short;
 };
 
-} // namespace Dongle
+} // namespace OneButton

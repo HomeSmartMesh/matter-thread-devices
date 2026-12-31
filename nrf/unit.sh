@@ -4,4 +4,4 @@
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 . "$here/sdk-env.sh"
-run python3 "$here/tools/unit.py" "$@" --builds "${BUILD_ROOT:-$HOME/build}" --matter "$MATTER"
+run python3 "$here/../tools/unit.py" nrf "$@" --builds "${BUILD_ROOT:-$HOME/build}" --matter "$MATTER"

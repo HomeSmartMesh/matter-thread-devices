@@ -1,19 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 400" width="860" height="400" role="img" font-family="Segoe UI, Helvetica, Arial, sans-serif">
-<title>The computer makes a random code once. It goes into the dongle, onto a label and into the private list. The label or the list is used for pairing</title>
+<title>The computer makes a random code once. It goes into the device, onto a label and into the private list. The label or the list is used for pairing</title>
 <defs><marker id="tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#52606d"/></marker><radialGradient id="shine"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><radialGradient id="glow"><stop offset="0" stop-color="#ff5252"/><stop offset="1" stop-color="#ff5252" stop-opacity="0"/></radialGradient><radialGradient id="cool"><stop offset="0" stop-color="#4aa8ff"/><stop offset="1" stop-color="#4aa8ff" stop-opacity="0"/></radialGradient></defs>
 <rect x="1" y="1" width="858" height="398" rx="14" fill="#fff" stroke="#d9e2ec" stroke-width="2"/>
 <text x="430" y="36" font-size="22" fill="#1f2933" font-weight="bold" text-anchor="middle">Where a pairing code goes</text>
 <rect x="30" y="160" width="220" height="92" rx="10" fill="#e3f2fd" stroke="#1769aa" stroke-width="2"/>
 <text x="140.0" y="188" font-size="17" fill="#1f2933" font-weight="bold" text-anchor="middle">unit.sh new light</text>
 <text x="140.0" y="212" font-size="14" fill="#52606d" font-weight="normal" text-anchor="middle">Makes a random code, once</text>
-<text x="140.0" y="232" font-size="14" fill="#52606d" font-weight="normal" text-anchor="middle">for each dongle</text>
+<text x="140.0" y="232" font-size="14" fill="#52606d" font-weight="normal" text-anchor="middle">for each dongle or board</text>
 <rect x="330" y="70" width="230" height="92" rx="10" fill="#f0f4f8" stroke="#9fb3c8" stroke-width="2"/>
-<text x="445.0" y="98" font-size="17" fill="#1f2933" font-weight="bold" text-anchor="middle">In the dongle</text>
+<text x="445.0" y="98" font-size="17" fill="#1f2933" font-weight="bold" text-anchor="middle">In the device</text>
 <text x="445.0" y="122" font-size="14" fill="#52606d" font-weight="normal" text-anchor="middle">Flashed with the firmware.</text>
 <text x="445.0" y="142" font-size="14" fill="#52606d" font-weight="normal" text-anchor="middle">Holds a check value, not the code</text>
 <rect x="330" y="180" width="230" height="72" rx="10" fill="#f0f4f8" stroke="#9fb3c8" stroke-width="2"/>
 <text x="445.0" y="208" font-size="17" fill="#1f2933" font-weight="bold" text-anchor="middle">On a label</text>
-<text x="445.0" y="232" font-size="14" fill="#52606d" font-weight="normal" text-anchor="middle">QR code to stick on the dongle</text>
+<text x="445.0" y="232" font-size="14" fill="#52606d" font-weight="normal" text-anchor="middle">QR code to stick on the device</text>
 <rect x="330" y="270" width="230" height="92" rx="10" fill="#f0f4f8" stroke="#9fb3c8" stroke-width="2"/>
 <text x="445.0" y="298" font-size="17" fill="#1f2933" font-weight="bold" text-anchor="middle">In the private list</text>
 <text x="445.0" y="322" font-size="14" fill="#52606d" font-weight="normal" text-anchor="middle">Google Drive, never in Git.</text>
@@ -21,7 +21,7 @@
 <rect x="640" y="160" width="190" height="92" rx="10" fill="#e8f5e9" stroke="#1a8f3c" stroke-width="2"/>
 <text x="735.0" y="188" font-size="17" fill="#1f2933" font-weight="bold" text-anchor="middle">Pairing</text>
 <text x="735.0" y="212" font-size="14" fill="#52606d" font-weight="normal" text-anchor="middle">The server gets the code</text>
-<text x="735.0" y="232" font-size="14" fill="#52606d" font-weight="normal" text-anchor="middle">and lets the dongle in</text>
+<text x="735.0" y="232" font-size="14" fill="#52606d" font-weight="normal" text-anchor="middle">and lets the device in</text>
 <path d="M250 195L324 120" stroke="#52606d" stroke-width="2" fill="none" marker-end="url(#tip)"/>
 <path d="M250 207L324 214" stroke="#52606d" stroke-width="2" fill="none" marker-end="url(#tip)"/>
 <path d="M250 220L324 310" stroke="#52606d" stroke-width="2" fill="none" marker-end="url(#tip)"/>

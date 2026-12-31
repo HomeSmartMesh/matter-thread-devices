@@ -1,0 +1,28 @@
+# SPDX-License-Identifier: MIT
+menu "Board"
+
+    config BOARD_BUTTON_GPIO
+        int "Button, connects to ground"
+        default 9
+
+    config BOARD_RGB_GPIO
+        int "RGB LED of type WS2812"
+        default 8
+
+    config BOARD_RGB_LEVEL
+        int "Brightness of each colour"
+        range 1 255
+        default 60
+        help
+            255 is dazzling at a short distance.
+
+    config BOARD_STATUS_LED_GPIO
+        int "Status LED"
+        default 15
+
+    config BOARD_STATUS_LED_LEVEL
+        int "Level that lights the status LED"
+        range 0 1
+        default 1
+
+endmenu

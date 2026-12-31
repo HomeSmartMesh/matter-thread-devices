@@ -3,12 +3,15 @@
 // What every device on an nRF52840 dongle shares: start of Matter, status LED, and the one button.
 #pragma once
 
-#include "gestures.h"
+#include "../../common/gestures.h"
 
 #include <lib/core/CHIPError.h>
 
 namespace Dongle
 {
+
+using OneButton::Gesture;
+using OneButton::Gestures;
 
 /// The Matter endpoint of the device itself. Endpoint 0 describes the node.
 constexpr uint16_t kEndpoint = 1;

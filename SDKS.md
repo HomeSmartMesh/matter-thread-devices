@@ -28,8 +28,8 @@ bash sdk/install-espressif.sh
 | SDK | Version | Folder | Tested on omni, 2026-12-30 |
 | --- | --- | --- | --- |
 | nRF Connect SDK with the Matter add-on | v3.4.0 with v1.0.1 | `~/sdk/nordic` | The Matter SDK's lighting example builds for the nRF52840 dongle |
-| ESP-IDF, all chips | v5.5.7 | `~/sdk/espressif` | `hello_world` and Espressif's Matter light over Thread build for the ESP32-C6 |
-| ESP-Matter | 1.6 | None. Each project fetches it as a component | Built as part of the Matter light. Component and build take about 1.5 GB per project |
+| ESP-IDF, all chips | v5.5.7 | `~/sdk/espressif` | [Our devices](esp/README.md) build for the ESP32-C6 |
+| ESP-Matter | 1.6 | None. Each project fetches it as a component | Built as part of our devices. Component and build take about 1.5 GB per project |
 
 To change a version, edit it at the top of the script, run it, and delete the old folder when nothing needs it.
 
@@ -42,6 +42,14 @@ bash nrf/build.sh light
 This builds one of [our devices](nrf/README.md) into `~/build/nrf-light`, about 600 MB. `nrf/build-light-example.sh` builds the unchanged lighting example of the Matter SDK into `~/build/light-example`.
 
 ## Build with ESP-IDF
+
+```
+bash esp/build.sh light
+```
+
+This builds one of [our devices](esp/README.md) into `~/build/esp-light`.
+
+Other projects:
 
 ```
 . ~/sdk/espressif/activate.sh
@@ -60,7 +68,7 @@ PlatformIO projects keep their own tools in the user folder of Windows and are n
 
 ### ESP32
 
-Windows reads the files of Ubuntu at `\\wsl.localhost\Ubuntu\home\<user>\build`. Tool: `C:\Projects\sdk\espressif\esptool\esptool.exe` v5.7.0. In the `build` folder of the project, which holds the list of images in `flash_args`:
+[How to flash a board](doc/flash.md) with one of our devices. For another project, Windows reads the files of Ubuntu at `\\wsl.localhost\Ubuntu\home\<user>\build`. Tool: `C:\Projects\sdk\espressif\esptool\esptool.exe` v5.7.0. In the `build` folder of the project, which holds the list of images in `flash_args`:
 
 ```
 esptool --chip esp32c6 -p COM5 -b 460800 write-flash "@flash_args"

@@ -20,15 +20,15 @@ west update
 
 ## Devices
 
-One folder per device in `apps`, named as in [devices](../devices/README.md). What they share is in `common`.
+One folder per device in `apps`, named as in [devices](../devices/README.md). What they share is in `common`. The button logic is in [common](../common/gestures.h) of the repository, because the ESP32-C6 uses it too.
 
 | Command, in Linux | Result |
 | --- | --- |
 | `bash nrf/build.sh light` | Firmware in `~/build/nrf-light`, without an identity |
 | `bash nrf/unit.sh new light` | Image for one new dongle, with its [own pairing code](../doc/codes.md) |
 | `bash nrf/unit.sh update light-3f7a` | Newest firmware for a dongle that exists, same code |
-| `bash nrf/tests/run.sh` | Tests of the button logic, without a dongle |
-| In Windows: `powershell -NoProfile -ExecutionPolicy Bypass -File nrf\tests\dongles_test.ps1` | Tests of how dongles are recognised, without a dongle |
+| `bash tests/run.sh` | Tests of the button logic, without a dongle |
+| In Windows: `powershell -NoProfile -ExecutionPolicy Bypass -File tests\boards_test.ps1` | Tests of how boards are recognised, without a board |
 
 | Device | Firmware on 2026-12-31 | Of 876,544 bytes | RAM |
 | --- | --- | --- | --- |

@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# Settings of this device. The rest is in common/sdkconfig.defaults. Read by tools/unit.py too.
+# 0x8012, one of the test numbers of the Matter SDK
+CONFIG_DEVICE_PRODUCT_ID=0x8012

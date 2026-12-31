@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 440" width="860" height="440" role="img" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<title>Button on an ESP32-C6 mini board: BOOT is the push button, the colour LED is blue while it is pressed</title>
+<defs><marker id="tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#52606d"/></marker><radialGradient id="shine"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><radialGradient id="glow"><stop offset="0" stop-color="#ff5252"/><stop offset="1" stop-color="#ff5252" stop-opacity="0"/></radialGradient><radialGradient id="cool"><stop offset="0" stop-color="#4aa8ff"/><stop offset="1" stop-color="#4aa8ff" stop-opacity="0"/></radialGradient></defs>
+<rect x="1" y="1" width="858" height="438" rx="14" fill="#fff" stroke="#d9e2ec" stroke-width="2"/>
+<text x="430" y="36" font-size="22" fill="#1f2933" font-weight="bold" text-anchor="middle">The button, on an ESP32-C6 board</text>
+<rect x="220" y="125" width="328" height="227" rx="4" fill="#20262b"/>
+<circle cx="240" cy="137" r="9" fill="#d8a848"/><circle cx="240" cy="137" r="4" fill="#fff"/>
+<circle cx="240" cy="340" r="9" fill="#d8a848"/><circle cx="240" cy="340" r="4" fill="#fff"/>
+<circle cx="272" cy="137" r="9" fill="#d8a848"/><circle cx="272" cy="137" r="4" fill="#fff"/>
+<circle cx="272" cy="340" r="9" fill="#d8a848"/><circle cx="272" cy="340" r="4" fill="#fff"/>
+<circle cx="304" cy="137" r="9" fill="#d8a848"/><circle cx="304" cy="137" r="4" fill="#fff"/>
+<circle cx="304" cy="340" r="9" fill="#d8a848"/><circle cx="304" cy="340" r="4" fill="#fff"/>
+<circle cx="336" cy="137" r="9" fill="#d8a848"/><circle cx="336" cy="137" r="4" fill="#fff"/>
+<circle cx="336" cy="340" r="9" fill="#d8a848"/><circle cx="336" cy="340" r="4" fill="#fff"/>
+<circle cx="368" cy="137" r="9" fill="#d8a848"/><circle cx="368" cy="137" r="4" fill="#fff"/>
+<circle cx="368" cy="340" r="9" fill="#d8a848"/><circle cx="368" cy="340" r="4" fill="#fff"/>
+<circle cx="400" cy="137" r="9" fill="#d8a848"/><circle cx="400" cy="137" r="4" fill="#fff"/>
+<circle cx="400" cy="340" r="9" fill="#d8a848"/><circle cx="400" cy="340" r="4" fill="#fff"/>
+<circle cx="432" cy="137" r="9" fill="#d8a848"/><circle cx="432" cy="137" r="4" fill="#fff"/>
+<circle cx="432" cy="340" r="9" fill="#d8a848"/><circle cx="432" cy="340" r="4" fill="#fff"/>
+<circle cx="464" cy="137" r="9" fill="#d8a848"/><circle cx="464" cy="137" r="4" fill="#fff"/>
+<circle cx="464" cy="340" r="9" fill="#d8a848"/><circle cx="464" cy="340" r="4" fill="#fff"/>
+<circle cx="496" cy="137" r="9" fill="#d8a848"/><circle cx="496" cy="137" r="4" fill="#fff"/>
+<circle cx="496" cy="340" r="9" fill="#d8a848"/><circle cx="496" cy="340" r="4" fill="#fff"/>
+<circle cx="528" cy="137" r="9" fill="#d8a848"/><circle cx="528" cy="137" r="4" fill="#fff"/>
+<circle cx="528" cy="340" r="9" fill="#d8a848"/><circle cx="528" cy="340" r="4" fill="#fff"/>
+<rect x="229" y="177" width="20" height="88" rx="2" fill="#e8a0a0"/>
+<path d="M356 188L406 238L356 288L306 238Z" fill="#6b747b"/><text x="356" y="243" font-size="16" fill="#fff" font-weight="normal" text-anchor="middle">C6</text>
+<rect x="421" y="154" width="26" height="54" rx="2" fill="#8d99a3"/><ellipse cx="434" cy="181" rx="9" ry="14" fill="#ffd54f"/>
+<text x="434" y="225" font-size="11" fill="#fff" font-weight="normal" text-anchor="middle">BOOT</text>
+<rect x="421" y="268" width="26" height="54" rx="2" fill="#8d99a3"/><ellipse cx="434" cy="295" rx="9" ry="14" fill="#f5f0e1"/>
+<text x="434" y="261" font-size="11" fill="#fff" font-weight="normal" text-anchor="middle">RST</text>
+<rect x="469" y="180" width="112" height="116" rx="8" fill="#b0bec5" stroke="#78909c"/>
+<circle cx="359" cy="167" r="46" fill="url(#cool)"/>
+<rect x="348" y="156" width="22" height="22" rx="2" fill="#4aa8ff" stroke="#90a4ae"/>
+<rect x="529" y="155" width="10" height="18" rx="2" fill="#4aa8ff" stroke="#fff"/>
+<text x="600" y="398" font-size="18" fill="#1769aa" font-weight="bold" text-anchor="middle">Small blue LED: the connection</text>
+<text x="600" y="420" font-size="15" fill="#52606d" font-weight="normal" text-anchor="middle">Steady when paired, a short blink each second when not</text>
+<path d="M640 376V164H546" stroke="#52606d" stroke-width="2" fill="none" marker-end="url(#tip)"/>
+<text x="525" y="245" font-size="14" fill="#1f2933" font-weight="normal" text-anchor="middle">USB</text>
+<text x="270" y="74" font-size="18" fill="#1769aa" font-weight="bold" text-anchor="middle">Blue while you press</text>
+<text x="270" y="96" font-size="15" fill="#52606d" font-weight="normal" text-anchor="middle">The board noticed it</text>
+<path d="M300 104L346 154" stroke="#52606d" stroke-width="2" fill="none" marker-end="url(#tip)"/>
+<text x="540" y="74" font-size="18" fill="#1769aa" font-weight="bold" text-anchor="middle">BOOT is the push button</text>
+<text x="540" y="96" font-size="15" fill="#52606d" font-weight="normal" text-anchor="middle">Once, twice, three times, or long</text>
+<path d="M500 104L444 160" stroke="#52606d" stroke-width="2" fill="none" marker-end="url(#tip)"/>
+<text x="170" y="398" font-size="18" fill="#52606d" font-weight="bold" text-anchor="middle">RST only restarts</text>
+<text x="170" y="420" font-size="15" fill="#52606d" font-weight="normal" text-anchor="middle">It sends nothing</text>
+<path d="M250 380L424 306" stroke="#52606d" stroke-width="2" fill="none" marker-end="url(#tip)"/>
+</svg>

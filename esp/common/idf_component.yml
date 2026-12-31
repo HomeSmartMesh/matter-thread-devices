@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+dependencies:
+  espressif/esp_matter: "1.6.1"
+  espressif/led_strip: "2.5.5"
