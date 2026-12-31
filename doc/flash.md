@@ -16,8 +16,10 @@ Firmware is built in Linux, which is Ubuntu under WSL on a Windows computer. Win
 2. In Windows, with the dongle plugged in and its LED fading in red:
 
    ```
-   nrf\flash.cmd light-3f7a
+   .\flash light
    ```
+
+   With several lights it asks which one. `.\flash light-3f7a` names it directly, and `.\flash` alone shows all that are ready. The commands are the same in PowerShell and in the command prompt.
 
 3. Print `label.svg` from the dongle's folder and stick it on, so that it is never mixed up.
 
@@ -30,12 +32,14 @@ bash nrf/unit.sh update light-3f7a
 
 Then flash it as above. The name and the code stay. The pairing should stay too, because flashing does not write to that part of the memory. This has not been tried.
 
+A name belongs to one dongle. A second light needs its own `unit.sh new light`, or both would have the same code.
+
 ## When it does not work
 
 | What you see | What it is |
 | --- | --- |
 | `Found 0 dongles` | The dongle is not ready. Push RESET again, until the LED fades in red |
-| `Found 2 dongles` | Two are ready. Unplug one, or name the port: `nrf\flash.cmd light-3f7a -Port COM5` |
+| `Found 2 dongles` | Two are ready. Unplug one, or name the port: `.\flash light -Port COM5` |
 | The LED fades in red after plugging it in | No firmware on it, or RESET was pushed. Flash it, or unplug it and plug it in again |
 | `nrfutil is missing` | Nordic's flashing tool is not installed, see [SDKS.md](../SDKS.md) |
 | Not found while pairing | Pairing closes one hour after the dongle got power. Press the round button once, and it opens again |

@@ -19,15 +19,18 @@ Each press is sent to your smart home. What happens then is decided there, for e
 ![Push the RESET button towards the USB plug. The colour LED then fades in and out in red](doc/img/flash.svg)
 
 1. Plug the dongle in and push **RESET**. The LED fades in and out in red.
-2. Start this in the folder of this repository, with the name of your dongle:
+2. Open PowerShell in the folder of this repository and start one of these:
 
    ```
-   nrf\flash.cmd light-3f7a
+   .\flash light
+   .\flash button
    ```
 
 3. The green LED blinks once a second. The dongle waits to be paired.
 
-[Where the name comes from, updates and problems](doc/flash.md)
+With several lights it asks which one, by the name on the label.
+
+[A new dongle, updates and problems](doc/flash.md)
 
 ## Pair it
 
