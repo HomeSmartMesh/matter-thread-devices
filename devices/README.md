@@ -14,13 +14,40 @@ Two differences from a certified product remain:
 - It carries test certificates, so the controller must allow uncertified devices.
 - The nRF52840 dongle has no external flash, so it is updated over USB and not over Thread.
 
-## Planned
+## Light and button
+
+Both run on a bare nRF52840 dongle. [What the LEDs and the button do](../README.md) is on the first page.
+
+| | `light` | `button` |
+| --- | --- | --- |
+| Matter device type | On/Off Light | Generic Switch |
+| Tells the server | On or off, also after a press on the dongle | Single, double, triple and long press |
+| Takes from the server | On, off, toggle | Nothing |
+| After a power cut | Comes back as it was | |
+| Identify | Colour LED blinks red | Colour LED blinks red |
+
+The dongle has one usable button, so it does everything. The time decides:
+
+| Press | Effect |
+| --- | --- |
+| Short | Light: toggles. Button: a press. On a dongle that is not paired, it also opens pairing again for an hour |
+| Again within 0.4 s | Button: double or triple press |
+| Longer than 0.6 s | Button: long press |
+| 5 s | All LEDs blink fast, as a warning. Releasing now cancels |
+| 10 s | Factory reset. The pairing is gone, the pairing code stays the same |
+
+A long hold for the factory reset is also reported as a long press, because it is one until the 5 s are over.
+
+The light has no Scenes cluster, although Matter requires it for this device type. Nordic's own light sample leaves it out too.
+
+## List
 
 Names are the folder names in `nrf/apps` and `esp/apps`.
 
 | Device | Matter device type | Thread role | nRF | ESP |
 | --- | --- | --- | --- | --- |
-| `light` | On/Off or Dimmable Light | Router | SDK example first | Later |
+| `light` | On/Off Light | Router | Builds, not flashed yet | Later |
+| `button` | Generic Switch | Router | Builds, not flashed yet | Later |
 | `contact-sensor` | Contact Sensor | Sleepy end device | Planned | Later |
 | `climate-sensor` | Temperature Sensor and Humidity Sensor | Sleepy end device | Planned | Later |
 | `plug` | On/Off Plug-in Unit | Router | Planned | Later |

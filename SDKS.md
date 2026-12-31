@@ -36,12 +36,10 @@ To change a version, edit it at the top of the script, run it, and delete the ol
 ## Build with Nordic
 
 ```
-bash nrf/build-light-example.sh
+bash nrf/build.sh light
 ```
 
-This builds the lighting example of the Matter SDK for the dongle, into `~/build/light`. The script shows how to start a build with the shared SDK. It also leaves the Matter add-on out of the build, because the example brings its own Matter module and the two clash. The build takes about 600 MB.
-
-The image for flashing is `~/build/light/nrfconnect/zephyr/zephyr.hex`. It starts at `0x1000` and ends below the settings at `0xdc000` and the dongle's bootloader at `0xe0000`.
+This builds one of [our devices](nrf/README.md) into `~/build/nrf-light`, about 600 MB. `nrf/build-light-example.sh` builds the unchanged lighting example of the Matter SDK into `~/build/light-example`.
 
 ## Build with ESP-IDF
 
@@ -56,31 +54,13 @@ PlatformIO projects keep their own tools in the user folder of Windows and are n
 
 ## Flash from Windows
 
-The tools below run on omni, and the first step for the dongle was tried with the image above. **No device has been flashed yet**, so the rest is the plan from the vendors' documentation. Windows reads the files of Ubuntu at `\\wsl.localhost\Ubuntu\home\<user>\build`.
-
 ### nRF52840 dongle
 
-Tool: `C:\Projects\sdk\nordic\nrfutil\nrfutil.exe`, with its data in `nrfutil\home`.
-
-1. Package the image. `--hw-version 52` and `--sd-req 0x00` belong to the dongle.
-
-   ```
-   set NRFUTIL_HOME=C:\Projects\sdk\nordic\nrfutil\home
-   nrfutil nrf5sdk-tools pkg generate --hw-version 52 --sd-req 0x00 --application zephyr.hex --application-version 1 light.zip
-   ```
-
-2. Press the reset button, on the side away from the USB plug. The red LED fades in and out.
-3. Flash it, with the port that Windows shows in the device manager:
-
-   ```
-   nrfutil nrf5sdk-tools dfu usb-serial -pkg light.zip -p COM5
-   ```
-
-[Source: Zephyr's page of the dongle](https://docs.zephyrproject.org/latest/boards/nordic/nrf52840dongle/doc/index.html).
+[How to flash a dongle](doc/flash.md). It uses `C:\Projects\sdk\nordic\nrfutil\nrfutil.exe`, with its data in `nrfutil\home`. **No device has been flashed yet**, only the packaging was tried.
 
 ### ESP32
 
-Tool: `C:\Projects\sdk\espressif\esptool\esptool.exe` v5.7.0. In the `build` folder of the project, which holds the list of images in `flash_args`:
+Windows reads the files of Ubuntu at `\\wsl.localhost\Ubuntu\home\<user>\build`. Tool: `C:\Projects\sdk\espressif\esptool\esptool.exe` v5.7.0. In the `build` folder of the project, which holds the list of images in `flash_args`:
 
 ```
 esptool --chip esp32c6 -p COM5 -b 460800 write-flash "@flash_args"

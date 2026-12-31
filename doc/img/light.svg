@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 370" width="780" height="370" role="img" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<title>Light dongle: the colour LED near the USB plug is the lamp, the round button SW1 switches it</title>
+<defs><marker id="tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#52606d"/></marker><radialGradient id="shine"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><radialGradient id="glow"><stop offset="0" stop-color="#ff5252"/><stop offset="1" stop-color="#ff5252" stop-opacity="0"/></radialGradient><radialGradient id="cool"><stop offset="0" stop-color="#4aa8ff"/><stop offset="1" stop-color="#4aa8ff" stop-opacity="0"/></radialGradient></defs>
+<rect x="1" y="1" width="778" height="368" rx="14" fill="#fff" stroke="#d9e2ec" stroke-width="2"/>
+<text x="390" y="36" font-size="22" fill="#1f2933" font-weight="bold" text-anchor="middle">The light</text>
+<path d="M190 130H505L530 146H660V254H530L505 270H190Q180 270 180 260V140Q180 130 190 130Z" fill="#17567f"/>
+<rect x="570" y="160" width="82" height="13" fill="#d8a848"/>
+<rect x="570" y="184" width="72" height="13" fill="#d8a848"/>
+<rect x="570" y="204" width="72" height="13" fill="#d8a848"/>
+<rect x="570" y="228" width="82" height="13" fill="#d8a848"/>
+<rect x="236" y="130" width="16" height="12" fill="#d8a848"/>
+<rect x="236" y="258" width="16" height="12" fill="#d8a848"/>
+<rect x="265" y="130" width="16" height="12" fill="#d8a848"/>
+<rect x="265" y="258" width="16" height="12" fill="#d8a848"/>
+<rect x="294" y="130" width="16" height="12" fill="#d8a848"/>
+<rect x="294" y="258" width="16" height="12" fill="#d8a848"/>
+<rect x="323" y="130" width="16" height="12" fill="#d8a848"/>
+<rect x="323" y="258" width="16" height="12" fill="#d8a848"/>
+<rect x="352" y="130" width="16" height="12" fill="#d8a848"/>
+<rect x="352" y="258" width="16" height="12" fill="#d8a848"/>
+<rect x="381" y="130" width="16" height="12" fill="#d8a848"/>
+<rect x="381" y="258" width="16" height="12" fill="#d8a848"/>
+<rect x="410" y="130" width="16" height="12" fill="#d8a848"/>
+<rect x="410" y="258" width="16" height="12" fill="#d8a848"/>
+<rect x="439" y="130" width="16" height="12" fill="#d8a848"/>
+<rect x="439" y="258" width="16" height="12" fill="#d8a848"/>
+<rect x="468" y="130" width="16" height="12" fill="#d8a848"/>
+<rect x="468" y="258" width="16" height="12" fill="#d8a848"/>
+<rect x="497" y="130" width="16" height="12" fill="#d8a848"/>
+<rect x="497" y="258" width="16" height="12" fill="#d8a848"/>
+<rect x="332" y="166" width="70" height="70" rx="3" fill="#263238"/>
+<rect x="220" y="172" width="12" height="20" fill="#d7ccc8"/><rect x="231" y="162" width="30" height="40" rx="2" fill="#546e7a"/>
+<text x="246" y="219" font-size="11" fill="#fff" font-weight="normal" text-anchor="middle">RESET</text>
+<rect x="272" y="158" width="38" height="48" rx="3" fill="#546e7a"/><ellipse cx="291" cy="182" rx="13" ry="17" fill="#f5f0e1"/>
+<text x="291" y="219" font-size="11" fill="#fff" font-weight="normal" text-anchor="middle">SW1</text>
+<circle cx="480" cy="166" r="46" fill="url(#shine)"/>
+<rect x="470" y="160" width="20" height="12" rx="2" fill="#ffffff" stroke="#fff"/>
+<rect x="470" y="236" width="20" height="10" rx="2" fill="#43d15f" stroke="#fff"/>
+<text x="612" y="288" font-size="14" fill="#52606d" font-weight="normal" text-anchor="middle">USB plug</text>
+<text x="520" y="74" font-size="18" fill="#1769aa" font-weight="bold" text-anchor="middle">This LED is the lamp</text>
+<text x="520" y="96" font-size="15" fill="#52606d" font-weight="normal" text-anchor="middle">White when on, dark when off</text>
+<path d="M500 104L484 152" stroke="#52606d" stroke-width="2" fill="none" marker-end="url(#tip)"/>
+<text x="210" y="74" font-size="18" fill="#1769aa" font-weight="bold" text-anchor="middle">Press the round button</text>
+<text x="210" y="96" font-size="15" fill="#52606d" font-weight="normal" text-anchor="middle">Switches the lamp on and off</text>
+<path d="M262 104L286 158" stroke="#52606d" stroke-width="2" fill="none" marker-end="url(#tip)"/>
+<text x="430" y="325" font-size="18" fill="#1a8f3c" font-weight="bold" text-anchor="middle">Green LED: the connection</text>
+<text x="430" y="347" font-size="15" fill="#52606d" font-weight="normal" text-anchor="middle">Steady when paired, a short blink each second when not</text>
+<path d="M464 304L477 252" stroke="#52606d" stroke-width="2" fill="none" marker-end="url(#tip)"/>
+</svg>

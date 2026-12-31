@@ -1,6 +1,6 @@
 # Nordic nRF
 
-Versions looked up on 2026-12-30. The lighting example builds, and has not been flashed.
+Versions looked up on 2026-12-30. Both devices build. Nothing has been flashed yet.
 
 | Part | Version | Note |
 | --- | --- | --- |
@@ -18,19 +18,38 @@ west init -l --mf nrf/west.yml matter-thread-devices
 west update
 ```
 
-## First image
+## Devices
 
-The lighting example of the Matter SDK, unchanged, on an nRF52840 dongle. It proves radio, pairing and server before any code of our own. [build-light-example.sh](build-light-example.sh) builds it.
+One folder per device in `apps`, named as in [devices](../devices/README.md). What they share is in `common`.
 
-The dongle has no debugger, so it is [flashed over USB from Windows](../SDKS.md#nrf52840-dongle), through its bootloader.
+| Command, in Linux | Result |
+| --- | --- |
+| `bash nrf/build.sh light` | Firmware in `~/build/nrf-light`, without an identity |
+| `bash nrf/unit.sh new light` | Image for one new dongle, with its [own pairing code](../doc/codes.md) |
+| `bash nrf/unit.sh update light-3f7a` | Newest firmware for a dongle that exists, same code |
+| `bash nrf/tests/run.sh` | Tests of the button logic, without a dongle |
+
+| Device | Firmware on 2026-12-31 | Of 876,544 bytes | RAM |
+| --- | --- | --- | --- |
+| `light` | 743,712 bytes | 85 % | 72 % |
+| `button` | 739,012 bytes | 84 % | 72 % |
+
+The clusters of a device are in `src/<device>.zap`. The build script makes the `.matter` file next to it.
+
+The unchanged lighting example of the Matter SDK builds with [build-light-example.sh](build-light-example.sh). It helps to find out whether a problem is in our code.
+
+## Flash of the dongle
+
+| Address | Content | Changed by |
+| --- | --- | --- |
+| `0x01000` | Firmware | Every flashing |
+| `0xd7000` | Identity: serial number, check value of the pairing code, certificates | Every flashing, with the same content |
+| `0xd8000` | Pairing, Thread network, last state | The device itself. A factory reset empties it |
+| `0xe0000` | USB bootloader of Nordic | Nobody |
 
 ## Limits of the dongle
 
-- The Matter SDK supports it in its example. The add-on's template sample does not list it, so our own applications need a board configuration. The [one of the lighting example](https://github.com/nrfconnect/sdk-connectedhomeip/blob/ncs-matter-v1.0.1/examples/lighting-app/nrfconnect/boards/nrf52840dongle_nrf52840.conf) is the model.
-- That configuration switches off factory data. All dongles with the example then probably share the SDK's test pairing code, so pair one at a time. Our own firmware needs a code per unit.
-- It also switches off updates over Thread.
-- One usable button, needed for the factory reset.
-
-## Applications
-
-One folder per device in `apps`, named as in [devices](../devices/README.md).
+- No updates over Thread, there is no room for a second image.
+- One usable button. RESET only starts the bootloader.
+- The write protection of the identity is off, because the USB bootloader probably uses the same hardware for itself. This is an assumption.
+- Its log comes over USB as a serial port, once the firmware runs.
